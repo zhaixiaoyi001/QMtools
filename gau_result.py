@@ -1,22 +1,3 @@
-"""
-gau_result.py - Module for computing thermodynamic data using Shermo and Gaussian 16.
-
-Copyright (C) 2026 Xiaoyi Zhai <zhaixiaoyi001@outlook.com>
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <https://www.gnu.org/licenses/>.
-"""
-
 from dataclasses import dataclass
 import pandas as pd
 import subprocess
@@ -24,6 +5,7 @@ import os
 import shutil
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import sys
+import re
 
 
 @dataclass
@@ -185,7 +167,7 @@ def cal_thermal(filepath_corr, filepath_sp, molname, sclZPE='0.9830', temperatur
     G = float(electron_energy) + float(G_corr)
     S = float(S)
     electron_energy = float(electron_energy)
-    if molname != 'CO':
+    if (molname != 'CO') and (molname != 'diene'):
         G = G + 1.89/627.51
     result=Result(molname, ZPE, U, H, G, S, electron_energy)
     return result
@@ -205,8 +187,10 @@ def cal_mol_result(resultpath, config, sclZPE='0.9830', temperature='298.15', pr
     # 准备并行任务列表
     tasks = []
     for mol in chemical_species:
-        opt_cal_paths = [os.path.join(opt_path, f) for f in opt_file if f.startswith(mol)]
-        sp_cal_paths = [os.path.join(sp_path, f) for f in sp_file if f.startswith(mol)]
+        # 文件名匹配正则表达式mol开头+字符
+        pattern = re.compile(rf"^{re.escape(mol)}(\W|$)")
+        opt_cal_paths = [os.path.join(opt_path, f) for f in opt_file if pattern.match(f)]
+        sp_cal_paths = [os.path.join(sp_path, f) for f in sp_file if pattern.match(f)]
         
         if opt_cal_paths and sp_cal_paths:
             tasks.append((opt_cal_paths[0], sp_cal_paths[0], mol, sclZPE, temperature, pressure))
