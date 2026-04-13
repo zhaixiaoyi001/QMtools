@@ -26,6 +26,7 @@ import shutil
 import re
 
 
+# 需要安装xtb，molclus并指定molclus路径
 molclus_dir = '~/software/molclus_1.12_Linux'
 molclus_dir = os.path.expanduser(molclus_dir)
 
@@ -59,6 +60,10 @@ def extract_cluster(input_file, output_file):
     except Exception as e:
         print(f"Error: {e}")
 
+# filepath: xtb MD临时文件路径
+# filename: 临时文件夹名称
+# mol: consturctor mol对象
+# chrg: 分子电荷
 def conf_search(filepath, filename, mol, chrg):
     os.makedirs(os.path.join(filepath, filename), exist_ok=True)
     is_fix, fix_number = mol.get_fix_atom()

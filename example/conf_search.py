@@ -19,8 +19,15 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
 from conformer import *
+import os
 
-filepath = './test'
-mol, charge, multi = readgjf("./C-opt.gjf")
-mol = conf_search(filepath, 'C-opt', mol, charge)
-outgjf_ropt(filepath,'C-opt',charge,multi,mol)
+input_path = './gjf_structures'
+filepath = './tmp'
+output_path = './output'
+
+files = [f for f in os.listdir(input_path) if os.path.isfile(os.path.join(input_path, f))]
+
+for file in files:
+    mol, charge, multi = readgjf(os.path.join(input_path, file))
+    mol = conf_search(filepath, file[:-4], mol, charge)
+    outgjf_opt(output_path, file[:-4], charge, multi, mol)
