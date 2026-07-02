@@ -28,6 +28,9 @@ import sys
 import re
 
 
+MAX_WORKERS = 12
+
+
 @dataclass
 class Result:
     def __init__(self, name, ZPE=None, U=None, H=None, G=None, S=None, electron_energy=None):
@@ -179,7 +182,10 @@ def cal_sp_energy(filename):
             print(f"   错误信息:\n{e.stderr}")
 
 def cal_thermal(filepath_corr, filepath_sp, molname, sclZPE='0.9830', temperature='298.15', pressure='1'):
-    ZPE_corr, U_corr, H_corr, G_corr, S = cal_thermal_corr(filepath_corr, sclZPE, temperature, pressure)
+    if (molname != 'CO'):
+        ZPE_corr, U_corr, H_corr, G_corr, S = cal_thermal_corr(filepath_corr, sclZPE, temperature, '1')
+    else:
+        ZPE_corr, U_corr, H_corr, G_corr, S = cal_thermal_corr(filepath_corr, sclZPE, temperature, pressure)
     electron_energy = cal_sp_energy(filepath_sp)
     ZPE = float(electron_energy) + float(ZPE_corr)
     U = float(electron_energy) + float(U_corr)
@@ -187,7 +193,7 @@ def cal_thermal(filepath_corr, filepath_sp, molname, sclZPE='0.9830', temperatur
     G = float(electron_energy) + float(G_corr)
     S = float(S)
     electron_energy = float(electron_energy)
-    if (molname != 'CO') and (molname != 'diene'):
+    if (molname != 'CO'):
         G = G + 1.89/627.51
     result=Result(molname, ZPE, U, H, G, S, electron_energy)
     return result
@@ -220,7 +226,7 @@ def cal_mol_result(resultpath, config, sclZPE='0.9830', temperature='298.15', pr
     
     # 12进程并行计算
     mol_thermal_data = {}
-    with ProcessPoolExecutor(max_workers=12) as executor:
+    with ProcessPoolExecutor(max_workers=MAX_WORKERS) as executor:
         # 提交所有任务
         future_to_mol = {executor.submit(cal_thermal_wrapper, task): task[2] for task in tasks}
         
