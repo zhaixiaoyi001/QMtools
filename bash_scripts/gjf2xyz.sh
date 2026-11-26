@@ -1,16 +1,17 @@
-#!/bin/bash
-icc=0 
-nfile=`ls *.gjf|wc -l`  
-for inf in *.gjf  
-do
-((icc++)) 
-echo Converting $inf to ${inf//gjf/xyz} ... \($icc of $nfile\)  
-Multiwfn_noGUI $inf << EOF > /dev/null
-100  
-2   
-2  
-${inf//gjf/xyz}  
-0  
-q  
-EOF
-done
+#!/usr/bin/env bash
+# Copyright (C) 2026 Xiaoyi Zhai <zhaixiaoyi001@outlook.com>
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+exec "${QMTOOLS_PYTHON:-python3}" -m qmtools.batch gjf2xyz "$@"

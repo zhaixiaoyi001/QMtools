@@ -17,18 +17,8 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 """
 
+from _workflows import conformer_example
 
-from conformer import *
-import os
 
-input_path = './gjf_structures'
-filepath = './tmp'
-output_path = './output'
-
-files = [f for f in os.listdir(input_path) if os.path.isfile(os.path.join(input_path, f))]
-
-for file in files:
-    mol, charge, multi = readgjf(os.path.join(input_path, file))
-    mol = xtb_constrain_opt(filepath, file[:-4], mol, charge, 1, 2, 3.26)
-    outgjf_opt(output_path, file[:-4], charge, multi, mol)
-    
+if __name__ == "__main__":
+    conformer_example("optimization")

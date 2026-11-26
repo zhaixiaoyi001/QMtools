@@ -17,36 +17,8 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 """
 
-
-from constructor import *
-import conformer
-import os
+from _workflows import log_example
 
 
-input_path = './model_Ni/'
-output_path = './output/'
-conf_path = './conf/'
-files = os.listdir(input_path)
-
-
-for file in files:
-    full_path = os.path.join(input_path, file)
-    if not os.path.isfile(full_path):
-        continue
-    if file[0:2] != 'TS':
-        mol, charge, multi, _ = readlog(input_path+file)
-        mol_Pd_index = mol.get_atom_index('Pd')
-        if len(mol_Pd_index) == 0:
-            continue
-        mol.atomlist[mol_Pd_index[0]].element = 'Ni'
-        new_mol = conformer.conf_search(conf_path, file[:-4], mol, charge)
-        outgjf_opt(output_path, file[:-4], charge, multi, new_mol)
-    else:
-        mol, charge, multi, img = readlog(input_path + file, True)
-        mol_Pd_index = mol.get_atom_index('Pd')
-        if len(mol_Pd_index) == 0:
-            continue
-        mol.atomlist[mol_Pd_index[0]].element = 'Ni'
-        new_mol = conformer.conf_search(conf_path, file[:-4], mol, charge)
-        outgjf_ropt(output_path, file[:-4], charge, multi, new_mol)
-
+if __name__ == "__main__":
+    log_example("nickel")

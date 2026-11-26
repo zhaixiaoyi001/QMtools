@@ -1,30 +1,17 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# Copyright (C) 2026 Xiaoyi Zhai <zhaixiaoyi001@outlook.com>
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-# 创建必要的文件夹
-mkdir -p trash
-mkdir -p Img
-
-# 遍历所有.log文件
-for file in *.log; do
-    # 检查文件是否存在
-    [ -f "$file" ] || continue
-    
-    # 检查是否含有虚频（负频率）
-    has_imag_freq=$(grep -cE '(Frequencies|虚频).*-[0-9]+\.[0-9]+' "$file")
-    
-    # 情况1：文件名以TS开头但不含有虚频
-    if [[ "$file" == TS* ]]; then
-        if [ "$has_imag_freq" -eq 0 ]; then
-            echo "移动到 trash: $file (TS文件不含虚频)"
-            mv "$file" trash/
-        fi
-    # 情况2：文件名不以TS开头但含有虚频
-    else
-        if [ "$has_imag_freq" -gt 0 ]; then
-            echo "移动到 Img: $file (非TS文件含有虚频)"
-            mv "$file" Img/
-        fi
-    fi
-done
-
-echo "文件整理完成！"
+exec "${QMTOOLS_PYTHON:-python3}" -m qmtools.batch Img_Gaussian "$@"

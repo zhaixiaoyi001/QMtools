@@ -1,5 +1,5 @@
 """
-raddi.py - CSD and vdw raddi data for elements.
+radii.py - CSD and van der Waals radii for elements.
 
 Copyright (C) 2026 Xiaoyi Zhai <zhaixiaoyi001@outlook.com>
 

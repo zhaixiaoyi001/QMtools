@@ -1,21 +1,17 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# Copyright (C) 2026 Xiaoyi Zhai <zhaixiaoyi001@outlook.com>
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-files=( *.gjf )
-file_count=${#files[@]}
-
-folders=12
-group_size=50
-
-for i in {1..12}; do
-	mkdir -p "$i"
-done
-
-for ((i=0; i<file_count; i++)); do
-	group_index=$((i / group_size))
-	if [ $group_index -ge $folders ]; then
-		break
-	fi
-	mv -- "${files[i]}" "$((group_index+1))"
-done
-
-rmdir */
+exec "${QMTOOLS_PYTHON:-python3}" -m qmtools.batch group_gjf "$@"

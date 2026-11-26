@@ -17,29 +17,8 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 """
 
-
-from constructor import *
-import os
+from _workflows import complex_example
 
 
-input_path = './gjf/'
-output_path = './output/'
-files = os.listdir(input_path)
-
-for file in files:
-    mol = readgjf(input_path+file)
-    Pd_index = mol.get_atom_index('Pd')
-    if len(Pd_index) == 0:
-        break
-    else:
-        P_index = mol.get_atom_index('P')
-        mol.del_bonds_by_index(P_index[0], Pd_index[0])
-        mol.del_bonds_by_index(P_index[1], Pd_index[0])
-        new_mol = mol.get_mol_fragment(P_index[0])
-        outgjf_opt(output_path, file[:-4], 0, 1, new_mol)
-
-
-
-
-
-
+if __name__ == "__main__":
+    complex_example("ligand")

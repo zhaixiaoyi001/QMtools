@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qmtools"
+version = "0.1.0"
+description = "Molecular structure, Gaussian, and conformer workflows"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+test = ["pytest>=7"]
+
+[project.scripts]
+qmtools = "qmtools.batch:main"
+
+[tool.setuptools.packages.find]
+include = ["qmtools*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

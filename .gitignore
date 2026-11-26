@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+
+# Local test suite and its GitHub Actions workflow
+/tests/
+/.github/workflows/test.yml

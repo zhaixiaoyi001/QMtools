@@ -18,27 +18,8 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 """
 
+from _workflows import log_example
 
-from constructor import *
-import os
 
-input = './PdII'
-output = './output'
-
-files = os.listdir(input)
-
-for file in files:
-    mol, chrg, multi, _ = readlog(os.path.join(input, file))
-    for atom in mol.atomlist:
-        if atom.element == 'P':
-            mol.atomlist.pop(mol.atomlist.index(atom))
-            mol.atomlist.insert(0, atom)
-    for atom in mol.atomlist:
-        if atom.element == 'Pd':
-            mol.atomlist.pop(mol.atomlist.index(atom))
-            mol.atomlist.insert(1, atom)
-    for atom in mol.atomlist:
-        if atom.element == 'Cl':
-            mol.atomlist.pop(mol.atomlist.index(atom))
-            mol.atomlist.insert(3, atom)
-    outgjf_opt(output, file[:-4], 0, 1, mol)
+if __name__ == "__main__":
+    log_example("reorder")
